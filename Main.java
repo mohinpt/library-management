@@ -3,91 +3,6 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        // Library library = new Library();
-        // LibraryManagement libraryManagement = new LibraryManagement();
-        // Scanner sc = new Scanner(System.in);
-        // int choice = -1;
-
-        // while (choice != 9) {
-        // System.out.println("\nLibrary Management System");
-        // System.out.println("1.Add book");
-        // System.out.println("2.View books");
-        // System.out.println("3.Count books");
-        // System.out.println("4.Search Book");
-        // System.out.println("5.Borrow Book");
-        // System.out.println("6.Return Book");
-        // System.out.println("7.Add user");
-        // System.out.println("8.Find user");
-        // System.out.println("9.Exit...");
-        // System.out.println("Enter choice");
-        // String line = sc.nextLine();
-
-        // choice = Integer.parseInt(line);
-        // switch (choice) {
-        // case 1: {
-        // System.out.println("Enter book id ");
-        // int id = Integer.parseInt(sc.nextLine().trim());
-
-        // System.out.println("Enter book title");
-        // String title = sc.nextLine().trim();
-
-        // System.out.println("Enter book auhor name");
-        // String author = sc.nextLine().trim();
-
-        // library.addBook(new Book(id, title, author));
-        // break;
-        // }
-
-        // case 2: {
-        // library.viewBook();
-        // break;
-        // }
-
-        // case 3: {
-        // library.count();
-        // break;
-        // }
-
-        // case 4: {
-        // System.out.println("Enter book title");
-        // String title = sc.nextLine().trim();
-
-        // System.out.println("Enter book auhor name");
-        // String author = sc.nextLine().trim();
-        // library.searchBook(title, author);
-        // break;
-        // }
-        // case 5: {
-        // System.out.print("Enter book title to borrow: ");
-        // String title = sc.nextLine();
-        // library.borrowBook(title);
-        // break;
-        // }
-        // case 6: {
-        // System.out.print("Enter book title to return: ");
-        // String title = sc.nextLine();
-        // library.returnBook(title);
-        // break;
-        // }
-        // case 7: {
-        // System.out.print("Enter name: ");
-        // String name = sc.nextLine();
-        // libraryManagement.addUser(new User(name));
-        // break;
-        // }
-        // case 8: {
-        // System.out.print("Enter name: ");
-        // String name = sc.nextLine();
-        // libraryManagement.findUser(name);
-        // break;
-        // }
-        // default:
-        // System.out.println("Invalid choice");
-        // break;
-        // }
-        // }
-        // sc.close();
-
         LibraryManagement libraryManagement = new LibraryManagement();
         Scanner sc = new Scanner(System.in);
         int choice = -1;
@@ -103,14 +18,14 @@ public class Main {
             System.out.println("7. Add user");
             System.out.println("8. Find user");
             System.out.println("9. Exit...");
-            System.out.print("Enter choice: ");
+            System.out.print("Enter choice:(1-9) ");
 
             String line = sc.nextLine();
             choice = Integer.parseInt(line);
 
             switch (choice) {
                 case 1 -> {
-                    System.out.print("Enter book id: ");
+                    System.out.print("Enter book id(only number): ");
                     int id = Integer.parseInt(sc.nextLine().trim());
 
                     System.out.print("Enter book title: ");

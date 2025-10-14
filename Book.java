@@ -37,7 +37,7 @@ public class Book {
 
     @Override
     public String toString(){
-        return id + " "+ title + " by " + author + (isAvailable ? " (Available)" : " (Not Available)");
+        return title + " by " + author + (isAvailable ? " (Available)" : " (Not Available)");
     }
 
 }

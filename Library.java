@@ -18,14 +18,19 @@ public class Library {
     }
 
     public void searchBook(String title, String author) {
+        boolean found = false;
         for (Book b : books) {
-            if (b.getTitle() == title && b.getAuthor() == author) {
+            if (b.getTitle().equalsIgnoreCase(title) && b.getAuthor().equalsIgnoreCase(author)) {
                 System.out.println(String.format("A book with %s and %s is present", title, author));
                 System.out.println(b);
+                found = true;
+                break;
             }
         }
 
-        System.out.println(String.format("No book is found with %s and %s", title, author));
+        if (!found) {
+            System.out.println(String.format("No book is found with %s and %s", title, author));
+        }
 
     }
 
@@ -61,16 +66,6 @@ public class Library {
 
     public void returnBook(String title) {
         for (Book b : books) {
-            // using id property
-            // if (b.getId() == id) {
-            // if (b.isAvailable()) {
-            // System.out.println("This book was not borrowed.");
-            // } else {
-            // b.setAvailable(true);
-            // System.out.println("Book returned successfully.");
-            // }
-            // return;
-
             if (b.getTitle().equalsIgnoreCase(title)) {
                 b.setAvailable(true);
                 System.out.println("You returned " + title);
@@ -81,7 +76,7 @@ public class Library {
         System.out.println(title + " does not belong to this library.");
     }
 
-    public List<Book> getBooks(){
+    public List<Book> getBooks() {
         return books;
     }
 }
