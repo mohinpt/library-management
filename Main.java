@@ -20,76 +20,81 @@ public class Main {
             System.out.println("9. Exit...");
             System.out.print("Enter choice:(1-9) ");
 
-            String line = sc.nextLine();
-            choice = Integer.parseInt(line);
+            try {
+                String line = sc.nextLine();
+                choice = Integer.parseInt(line);
 
-            switch (choice) {
-                case 1 -> {
-                    System.out.print("Enter book id(only number): ");
-                    int id = Integer.parseInt(sc.nextLine().trim());
+                switch (choice) {
+                    case 1 -> {
+                        System.out.print("Enter book id(only number): ");
+                        int id = Integer.parseInt(sc.nextLine().trim());
 
-                    System.out.print("Enter book title: ");
-                    String title = sc.nextLine().trim();
+                        System.out.print("Enter book title: ");
+                        String title = sc.nextLine().trim();
 
-                    System.out.print("Enter book author name: ");
-                    String author = sc.nextLine().trim();
+                        System.out.print("Enter book author name: ");
+                        String author = sc.nextLine().trim();
 
-                    libraryManagement.getLibrary().addBook(new Book(id, title, author));
-                }
-
-                case 2 -> libraryManagement.getLibrary().viewBook();
-
-                case 3 -> System.out.println("Total books: " + libraryManagement.getLibrary().count());
-
-                case 4 -> {
-                    System.out.print("Enter book title: ");
-                    String title = sc.nextLine().trim();
-
-                    System.out.print("Enter book author name: ");
-                    String author = sc.nextLine().trim();
-                    libraryManagement.getLibrary().searchBook(title, author);
-                }
-
-                case 5 -> {
-                    System.out.print("Enter book title to borrow: ");
-                    String title = sc.nextLine();
-
-                    System.out.print("Enter user name to borrow: ");
-                    String useName = sc.nextLine();
-
-                    libraryManagement.borrowBook(useName,title);
-                }
-
-                case 6 -> {
-                    System.out.print("Enter user name: ");
-                    String userName = sc.nextLine();
-
-                    System.out.print("Enter book title to return: ");
-                    String title = sc.nextLine();
-                    
-                    libraryManagement.returnBook(userName, title);
-                }
-
-                case 7 -> {
-                    System.out.print("Enter user name: ");
-                    String name = sc.nextLine();
-                    libraryManagement.addUser(new User(name));
-                }
-
-                case 8 -> {
-                    System.out.print("Enter user name: ");
-                    String name = sc.nextLine();
-                    User user = libraryManagement.findUser(name);
-                    if (user != null) {
-                        user.displayBorrowedBooks();
-                    } else {
-                        System.out.println("User not found!");
+                        libraryManagement.getLibrary().addBook(new Book(id, title, author));
                     }
+
+                    case 2 -> libraryManagement.getLibrary().viewBook();
+
+                    case 3 -> System.out.println("Total books: " + libraryManagement.getLibrary().count());
+
+                    case 4 -> {
+                        System.out.print("Enter book title: ");
+                        String title = sc.nextLine().trim();
+
+                        System.out.print("Enter book author name: ");
+                        String author = sc.nextLine().trim();
+                        libraryManagement.getLibrary().searchBook(title, author);
+                    }
+
+                    case 5 -> {
+                        System.out.print("Enter book title to borrow: ");
+                        String title = sc.nextLine();
+
+                        System.out.print("Enter user name to borrow: ");
+                        String useName = sc.nextLine();
+
+                        libraryManagement.borrowBook(useName, title);
+                    }
+
+                    case 6 -> {
+                        System.out.print("Enter user name: ");
+                        String userName = sc.nextLine();
+
+                        System.out.print("Enter book title to return: ");
+                        String title = sc.nextLine();
+
+                        libraryManagement.returnBook(userName, title);
+                    }
+
+                    case 7 -> {
+                        System.out.print("Enter user name: ");
+                        String name = sc.nextLine();
+                        libraryManagement.addUser(new User(name));
+                    }
+
+                    case 8 -> {
+                        System.out.print("Enter user name: ");
+                        String name = sc.nextLine();
+                        User user = libraryManagement.findUser(name);
+                        if (user != null) {
+                            user.displayBorrowedBooks();
+                        } else {
+                            System.out.println("User not found!");
+                        }
+                    }
+
+                    case 9 -> System.out.println("Exiting...");
+
+                    default -> System.out.println("Invalid choice");
                 }
-
-                case 9 -> System.out.println("Exiting...");
-
-                default -> System.out.println("Invalid choice");
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter numbers only.");
+                sc.nextLine(); // clear invalid input
             }
         }
 
